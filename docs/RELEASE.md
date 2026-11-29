@@ -2,7 +2,7 @@
 
 Three refinement iterations add optional ticker/company search (including TS→TSLA), custom labels, an on-demand external reference chart, targeted speech corrections, a compact saved-decision calendar and linked next decisions. An optional check-in cue and company/text search make earlier reasons easier to retrieve. Originals remain separate from follow-ups and reflections. Incomplete confirmation is explicit and the mobile Save action is closer to required fields.
 
-Local checks: 11 logic/storage tests, 27 responsive browser checks and actual local speech-engine integration with synthetic audio. CI is pending this application commit; see VERIFICATION.md for final evidence. Public hosting and YouTube submission are not complete. No actual-device or Indian-accent validation is claimed.
+Application source: `a20d36d41335c0daeb0fa81f38781b10f31b04b8`. Local checks: 11 logic/storage tests, 27 responsive browser checks and actual local speech-engine integration with synthetic audio. [Final Linux CI](https://github.com/ashenj-fin/voicedecisionjournal/actions/runs/46294830715) passed clean keyless Docker startup and real speech integration, plus 34 browser checks with two documented Linux WebKit recording skips. The v0.2.0 release adds only final documentation to this tested code. See VERIFICATION.md for coverage and limits. Public hosting and YouTube submission are not complete. No actual-device or Indian-accent validation is claimed.
 
 The pitch PDF and founder recording guide now describe the return loop and optional chart dependency. No production FinTorro code, customer records or authentication were imported. No hackathon form was submitted.
 

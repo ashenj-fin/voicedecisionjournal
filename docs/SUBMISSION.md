@@ -3,7 +3,7 @@
 The logged-in Round 2 dashboard and all 15 FAQs were read on 29 November 2026: https://hackos.scaler.com/wispr/dashboard.html
 
 - Public repo: https://github.com/ashenj-fin/voicedecisionjournal
-- Release: v0.2.0 refinement; see RELEASE.md and VERIFICATION.md for the final source revision and CI evidence. v0.1.0 is preserved.
+- Release: v0.2.0; tested application revision a20d36d41335c0daeb0fa81f38781b10f31b04b8. Final documentation is included in the release tag. See RELEASE.md and VERIFICATION.md for CI evidence. v0.1.0 is preserved.
 - Required judge command: docker compose up (no keys or .env)
 - PDF: output/pdf/voicedecisionjournal-pitch.pdf, six pages, extractable text, under 10 MB
 - YouTube: NOT YET RECORDED / UPLOADED. Founder records real voice; public/unlisted, <=3 minutes.

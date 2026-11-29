@@ -1,6 +1,6 @@
 # Verification record — 29 November 2026
 
-Application source: `eec6106471c11408d8b00e1a02e0ec268fc5927d`, branch `codex/voice-decision-journal`. Release v0.1.0 adds documentation and screenshots to that application revision.
+Historical v0.1.0 application source: `eec6106471c11408d8b00e1a02e0ec268fc5927d`, branch `codex/voice-decision-journal`. Release v0.1.0 adds documentation and screenshots to that application revision.
 
 ## Automated and inspected evidence
 
@@ -41,4 +41,4 @@ The real local model/browser synthetic-audio integration was rerun successfully.
 
 Visual review at 390px and 1280px found confirmation too long. Optional company context is now folded after capture, re-record controls sit beside field labels, and Save follows the required fields. The saved screen shows a compact week calendar. No horizontal overflow at inspected sizes; 390px day cells are 45px wide. Below 360px the week scrolls internally to preserve 44px targets. The updated PDF is six pages with extractable text; final render and CI evidence are recorded in the release handover.
 
-Current CI verification is pending publication of this increment. Physical phones, human speech/language validation, genuine Wispr build-use evidence and the narrated YouTube video remain outstanding. The new retention loop is implemented, not proven to create repeat use.
+Final v0.2.0 application source: `a20d36d41335c0daeb0fa81f38781b10f31b04b8`. [Linux verification](https://github.com/ashenj-fin/voicedecisionjournal/actions/runs/46294830715) passed: 11 logic/storage tests, 34 browser checks passed / 2 skipped, and clean keyless Docker startup. The two skips are synthetic recording/retry tests on Linux WebKit without MediaRecorder; fallback checks pass. Real Docker inference on a synthetic English fixture took 1.57 seconds in this run; silence, invalid audio and temporary-file cleanup passed. Actual MediaRecorder → Docker model → confirmation → persistent retrieval passed. This timing is not a user-language benchmark. The six-page PDF is 9,954 bytes and all pages were rendered and inspected after correction of a footer overlap. The v0.2.0 tag adds only final evidence documentation to the tested application commit. Physical phones, human speech/language validation, genuine Wispr build-use evidence and the narrated YouTube video remain outstanding. The new retention loop is implemented, not proven to create repeat use.

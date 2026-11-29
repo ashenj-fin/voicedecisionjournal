@@ -65,7 +65,7 @@ The first download requires internet; inference uses the downloaded weights. If 
 
 ## Release
 
-**v0.2.0 refinement** — optional asset context, targeted speech corrections, a saved-decision calendar and linked follow-ups. See [release notes](docs/RELEASE.md) for exact verification. The original v0.1.0 release remains unchanged.
+**[v0.2.0](https://github.com/ashenj-fin/voicedecisionjournal/releases/tag/v0.2.0)** — tested application revision `a20d36d`; optional asset context, targeted speech corrections, a saved-decision calendar and linked follow-ups. See [release notes](docs/RELEASE.md) for exact verification. The original v0.1.0 release remains unchanged.
 
 ## Build and verification evidence
 
