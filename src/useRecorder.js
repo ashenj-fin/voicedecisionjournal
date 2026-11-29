@@ -23,6 +23,8 @@ export function useRecorder(onText, onError, language) {
   };
   async function transcribe(blob) {
     if (!blob?.size) {
+      active.current = false;
+      setStatus("idle");
       error.current("No audio was captured. Try again or type instead.");
       return;
     }

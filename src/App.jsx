@@ -110,6 +110,22 @@ export default function App() {
     document.documentElement.lang = locale;
   }, [locale]);
   useEffect(() => {
+    if (!privacy) return;
+    const previous = document.activeElement;
+    const dialog = document.querySelector('[aria-labelledby="privacy-title"]');
+    const buttons = [...dialog.querySelectorAll('button')];
+    buttons[0]?.focus();
+    const handle = (event) => {
+      if (event.key === "Escape") setPrivacy(false);
+      if (event.key !== "Tab") return;
+      const first = buttons[0], last = buttons[buttons.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", handle);
+    return () => { document.removeEventListener("keydown", handle); previous?.focus(); };
+  }, [privacy]);
+  useEffect(() => {
     Promise.all([listEntries(), readDraft()])
       .then(([all, d]) => {
         setEntries(all);
@@ -603,7 +619,7 @@ export default function App() {
                   : t.speak}
               </p>
             </div>
-            {draft.example && (
+            {draft.example && phase !== "confirming" && (
               <aside className="example-prompt">
                 <span className="eyebrow">
                   TRY SAYING THIS — OR USE YOUR OWN WORDS

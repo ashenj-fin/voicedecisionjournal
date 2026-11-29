@@ -24,6 +24,8 @@ export default defineConfig({
         channel: process.env.CI ? undefined : "chrome",
       },
     },
+    { name: "android", use: { ...devices["Pixel 7"], channel: process.env.CI ? undefined : "chrome" } },
+    ...(process.env.CI ? [{ name: "webkit-iphone", use: { ...devices["iPhone 13"], defaultBrowserType: "webkit" } }] : []),
   ],
   webServer: process.env.E2E_URL
     ? undefined

@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,7 +14,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -22,7 +22,7 @@ jobs:
           name: browser-failures
           path: test-results
   docker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +30,12 @@ jobs:
       - name: Clean judge startup without environment file
         run: test ! -f .env && docker compose up -d --build
       - run: python3 scripts/docker_smoke.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/voice_browser_smoke.mjs
       - name: Logs on failure
         if: failure()
         run: docker compose logs --tail=100

@@ -127,3 +127,47 @@ test("draft recovery and Hindi interface", async ({ page }) => {
   ).toBeVisible();
   expect(await page.locator("html").getAttribute("lang")).toBe("hi");
 });
+
+// Synthetic browser media exercises MediaRecorder/retry plumbing, not speech accuracy.
+test("microphone denial preserves draft and typing remains usable", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      throw new DOMException("Denied for test", "NotAllowedError");
+    };
+  });
+  await arjun(page);
+  await page.getByRole("button", { name: "Record reply", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Microphone access was denied");
+  await expect(page.getByLabel("Your reason", { exact: true })).toHaveValue("I want to win it back.");
+  await message(page, "save it");
+  await expect(page.getByRole("heading", { name: "Your decision is saved" })).toBeVisible();
+});
+test("failed transcription retries captured audio once without losing prior fields", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => {
+      const context = new AudioContext();
+      const oscillator = context.createOscillator();
+      const destination = context.createMediaStreamDestination();
+      oscillator.connect(destination); oscillator.start();
+      window.testAudioContext = context;
+      await context.resume();
+      return destination.stream;
+    };
+  });
+  let calls = 0;
+  await page.route("**/api/transcribe", async route => {
+    calls++;
+    await route.fulfill({status: calls === 1 ? 503 : 200, contentType: "application/json",
+      body: JSON.stringify(calls === 1 ? {detail:"Temporary speech outage. Please retry."} : {text:"Five, not ten"})});
+  });
+  await arjun(page);
+  await page.getByRole("button", {name:"Record reply", exact:true}).click();
+  await expect(page.getByRole("button", {name:"Stop recording", exact:true})).toBeVisible();
+  await page.waitForTimeout(1000);
+  await page.getByRole("button", {name:"Stop recording", exact:true}).click();
+  await expect(page.getByRole("alert")).toContainText("Temporary speech outage");
+  await page.getByRole("button", {name:"Retry transcription", exact:true}).click();
+  await expect(page.getByLabel("Break duration (minutes)")).toHaveValue("5");
+  await expect(page.getByLabel("Your reason", {exact:true})).toHaveValue("I want to win it back.");
+  expect(calls).toBe(2);
+});
