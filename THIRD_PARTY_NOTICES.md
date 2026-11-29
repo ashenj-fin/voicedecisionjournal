@@ -15,3 +15,5 @@ Original application code is MIT licensed. Dependency and model licences remain 
 - Playwright (Apache-2.0) and fake-indexeddb (Apache-2.0) are test-only dependencies.
 
 Dependency versions and transitive dependencies are recorded in package-lock.json and server/requirements.txt. Model weights are downloaded into the Docker image, not committed to Git.
+
+Optional external service: TradingView Advanced Chart iframe, with visible attribution and link. It is not bundled or covered by this repository’s MIT licence. Provider terms and market-data availability apply: https://www.tradingview.com/widget-docs/ . The keyless journal does not depend on the chart being available.

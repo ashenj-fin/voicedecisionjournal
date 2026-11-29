@@ -2,7 +2,7 @@
 
 **Remember why you decided.** A voice-first decision journal for India. Speak your decision while the reason is fresh, confirm it, and return to your original words alongside what happened later.
 
-![VoiceDecisionJournal home screen](output/screenshots/home-desktop.png)
+![VoiceDecisionJournal home screen](output/screenshots/v02-home-1280.png)
 
 ## Start the judge build
 
@@ -18,10 +18,11 @@ Desktop microphone works on localhost. Phones require an HTTPS deployment (ordin
 
 ## Try the complete flow
 
-1. Record your own decision, or choose a clearly labelled fictional example.
+1. Optionally search a company/ticker (try **TS** for Tesla), then record your own decision, or choose a clearly labelled fictional example.
 2. Tap the microphone, speak, and tap stop. Review the actual transcript. Add a reason if missing.
 3. Say **save it**, or tap **Save decision**. Confirmed entries persist on this browser.
-4. Open **My journal**. Return to an entry, speak a reflection and confirm it.
+4. The saved screen shows a decision calendar. Open **My journal** to search by company, ticker or words. Return to an entry, speak a reflection and confirm it.
+5. Before acting again, choose **Record next decision**. See the earlier reason, record what changed, and preserve both entries. Add an optional check-in cue such as “After quarterly results”; this is not a notification service.
 
 **Arjun:** “Chaar hazaar ka loss hua. I want to win it back. Start a ten-minute break.” Confirm, then “Review sample trades” and “Did I wait?” The second trade's opening at 10:05 is three minutes after the 10:02 decision: seven minutes early. Before saving, “Five, not ten” changes only the duration; the same record is two minutes early. The sample loss-limit calculation is explicitly fictional, not a real firm compliance check.
 
@@ -29,9 +30,13 @@ Desktop microphone works on localhost. Phones require an HTTPS deployment (ordin
 
 Examples do not substitute fake speech recognition. Their suggested words must be spoken or typed. A user can enter an unrelated decision. Parsing is deliberately bounded; check or edit fields before confirmation. English/Hindi UI is included. Telugu speech and mixed-language recognition require speaker evaluation; no universal accuracy claim is made.
 
+Company search uses a labelled offline starter catalogue, not a live global search. Unlisted companies can be saved as personal labels. **View reference chart** optionally opens an external TradingView chart; its market data may be delayed or unavailable. It is a current reference, not a saved snapshot or information used by the journal. Recording and saving work without the chart.
+
 ## Privacy and limits
 
 Entries, photos and drafts live in IndexedDB on this browser, without cloud sync. Clearing site data removes them. Photos are context only, not OCR. Audio goes to the same-origin transcription server: local Docker means your computer; a hosted deployment means audio leaves your device. The server deletes temporary recordings after processing and does not log transcripts. Failed recordings remain only in page memory for retry. No account, telemetry, investment advice, broker execution or guaranteed background alarm.
+
+Opening a reference chart sends its selected symbol and normal browser connection metadata to TradingView. Journal words, attachments and audio are not included in that request.
 
 Saved wording is preserved. Corrections create dated revisions and reflections are separate. Entry IDs make repeated confirmation idempotent. Confirmation establishes the start of a real break; demo dates are explicitly simulated. The journal is personal memory, not tamper-proof evidence.
 
@@ -60,7 +65,7 @@ The first download requires internet; inference uses the downloaded weights. If 
 
 ## Release
 
-**v0.1.0** — application revision `eec6106471c11408d8b00e1a02e0ec268fc5927d`; see [release notes](docs/RELEASE.md). The release tag also contains the final handover and previews.
+**v0.2.0 refinement** — optional asset context, targeted speech corrections, a saved-decision calendar and linked follow-ups. See [release notes](docs/RELEASE.md) for exact verification. The original v0.1.0 release remains unchanged.
 
 ## Build and verification evidence
 

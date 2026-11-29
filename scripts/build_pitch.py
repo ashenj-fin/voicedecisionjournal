@@ -41,7 +41,7 @@ y=text('<b>Meera - investor, Pune</b><br/>Marathi-accented English and Hindi-Eng
 text('Fictional examples. The hypothesis: speaking reduces the effort of keeping a reason while attention is on the decision. It still needs validation with real users.',54,y,size=17,color=muted)
 c.showPage()
 y=page(3,'The working prototype','Speak. Confirm. Return to your own words.')
-y=text('<b>1. Capture</b> - Real microphone input, editable transcript, optional photo context.<br/><b>2. Confirm</b> - Check decision, reason and optional break. Save once.<br/><b>3. Review</b> - Retrieve the original wording; append a later reflection.',54,y,size=20)-22
+y=text('<b>1. Capture</b> - Speak a decision; optionally select a company or add a photo.<br/><b>2. Confirm</b> - Edit or re-record a field. Check the reason. Save once.<br/><b>3. Return</b> - Find it by calendar or company. Record what changed, linked to the earlier reason.',54,y,size=20)-22
 y=text('Arjun: a 10:02 decision and 10:05 trade opening mean three minutes waited. Against a ten-minute break, the entry is seven minutes early.',54,y,size=20,color=green)-18
 text('Meera: “Why did I wait?” returns what she actually saved. The prototype also accepts the visitor\'s own decision. No account, broker connection or investment recommendation.',54,y,size=18,color=muted)
 c.showPage()
@@ -53,9 +53,9 @@ text('Source: NSE press release, 22 January 2025. nsearchives.nseindia.com/web/s
 c.linkURL('https://nsearchives.nseindia.com/web/sites/default/files/2025-01/PR_cc_22012025_0.pdf',(54,65,900,105),relative=0)
 c.showPage()
 y=page(5,'Dependencies and honest limits','Keyless speech, with visible recovery')
-y=text('<b>Runtime:</b> React + FastAPI; faster-whisper small on CPU. Docker downloads pinned open-source weights during build. No paid API key or GPU is required. Entries and photos remain in browser storage.',54,y,size=19)-17
-y=text('<b>Costs and failure:</b> hosted compute and bandwidth still cost money. CPU transcription may be slow. Noise, accents and code-switching can produce errors. Users correct transcripts, retry or type; we never invent missing speech.',54,y,size=19)-17
-y=text('<b>Privacy:</b> audio is processed temporarily on the app server. With Docker, that server is local; when hosted, audio leaves the device. Browser data can be lost when site storage is cleared.',54,y,size=18)-14
+y=text('<b>Runtime:</b> React + FastAPI; faster-whisper small on CPU. Docker downloads pinned open-source weights. No API key or GPU. Entries and photos stay in browser storage.',54,y,size=19)-17
+y=text('<b>Costs and failure:</b> speech may be slow or misheard; correct, retry or type. Hosting costs compute and bandwidth. Optional TradingView charts need internet; their failure does not block the journal.',54,y,size=19)-17
+y=text('<b>Privacy:</b> temporary audio processing is local with Docker, remote when hosted. Charts receive a symbol, not journal words. Clearing browser storage loses entries; no cloud sync.',54,y,size=18)-14
 text('No guaranteed background alarm, trading prevention or better returns. Wispr Flow build dictation and human language testing must be evidenced separately; no unverified use is claimed.',54,y,size=15,color=muted)
 c.showPage()
 y=page(6,'Launch and measurement','Prove that people come back')

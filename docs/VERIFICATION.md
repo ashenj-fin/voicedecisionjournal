@@ -31,3 +31,14 @@ No physical iPhone/Android recording test, alarm/call interruption test, human a
 The runtime stores entries on this browser only. Clearing browser data loses entries. Photos provide context, not OCR. Bounded extraction can miss language variants; editable fields and typing remain available. The timer is not a reliable background alarm. No financial outcomes or habit improvements have been validated.
 
 The founder must record the real narrated demonstration, test actual phones/languages, check the deadline timezone and submit the final package. Follow `docs/SUBMISSION.md` and `docs/DEMO_SCRIPT.md`.
+
+
+## v0.2.0 refinement — 29 November evening
+
+Local checks: 11 domain/storage tests, production build and 27 Chrome browser tests passed across desktop, iPhone-sized and Pixel-sized viewports. New coverage includes keyboard TS→TSLA selection, custom labels, unselected search text, offline chart fallback, targeted speech correction, disabled incomplete save, persisted check-in cues, saved-day/month calendar navigation, company search and linked decisions preserving the earlier reason. One initial test reloaded before the save transaction completed; it now waits for the actual saved state before testing persistence.
+
+The real local model/browser synthetic-audio integration was rerun successfully. FastAPI readiness is true on port 3000. A live TradingView Tesla iframe loaded through the restricted CSP; this is a single availability check, not a guarantee. External failure is separately simulated in the browser suite. No model or npm dependency was added. Source chart selection is bounded to the starter catalogue; personal labels cannot create arbitrary iframe URLs.
+
+Visual review at 390px and 1280px found confirmation too long. Optional company context is now folded after capture, re-record controls sit beside field labels, and Save follows the required fields. The saved screen shows a compact week calendar. No horizontal overflow at inspected sizes; 390px day cells are 45px wide. Below 360px the week scrolls internally to preserve 44px targets. The updated PDF is six pages with extractable text; final render and CI evidence are recorded in the release handover.
+
+Current CI verification is pending publication of this increment. Physical phones, human speech/language validation, genuine Wispr build-use evidence and the narrated YouTube video remain outstanding. The new retention loop is implemented, not proven to create repeat use.

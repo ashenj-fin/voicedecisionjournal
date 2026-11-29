@@ -1,0 +1,13 @@
+# Product review — 29 November 2026 evening
+
+The investor problem is remembering the reasoning before an outcome, especially a decision to wait. The prototype demonstrates capture, confirmation and recall; it has not established repeat demand, willingness to pay or improved decisions. The screenshot shows a dubious recognition result with an empty reason, so transcription quality remains an unresolved real-user risk, not a solved capability.
+
+The next increment makes a decision easier to place and revisit: optional asset selection, explicit speech correction, a visible saved-decision calendar, search, an optional check-in cue, and linked next decisions. The return promise is “Before your next decision, see what you believed last time—and record what changed.” A new entry never overwrites the old reason. No streak is used as a substitute for value.
+
+Scope choices: no live global symbol-search API, market-data backend, broker execution, signup, trading recommendation or automated alarm. Search is a labelled starter catalogue with custom labels. TradingView charts are optional external reference views; availability depends on that provider and internet access. The app does not ingest chart data or save a chart snapshot. This keeps the voice flow working without keys or network chart access.
+
+Hackathon fit: optional typing to select context does not replace the spoken core task. Public source, Compose startup without secrets and a text-readable PDF remain mandatory. The user-supplied Round 2 rules require a real demo video; it is still outstanding. Public dashboard HTML currently exposes mixed/preview states, so this review does not assert an authenticated eligibility state or a new deadline. Before submission, use the signed-in Round 2 screen to confirm the exact requirements and countdown. No form was submitted.
+
+Reference inspected: FinTorro AskChartPropFunding and TradingViewLiveChart (reference only, no source imported). Provider documentation: https://www.tradingview.com/widget-docs/widgets/charts/advanced-chart/ and https://www.tradingview.com/widget-docs/tutorials/iframe/build-page/widget-integration/ . Rules reference: https://hackos.scaler.com/wispr/dashboard.html .
+
+Validation hypothesis: in a 50-person proposed pilot, measure first confirmed decision, return to an original reason, and a subsequent decision/reflection. Ask what the old note changed in their understanding. These are proposed measures, not traction. The primary risk remains speech errors at the moment of capture; editable fields, targeted recording and explicit confirmation reduce but do not remove it.

@@ -41,3 +41,18 @@ Fresh start without .env or credentials; own decision save/retrieve; 10-minute e
 
 ## Idempotence and Recovery
 CI and builds can rerun. Entry writes use stable IDs. Transcription retries reuse captured audio in memory only; storage retry keeps draft. No edits in fintorro-dev. Do not auto-submit hackathon forms or create an unfinished submission draft.
+
+## 29 November evening — three refinement iterations
+
+Founder explicitly requested company/instrument autocomplete and optional charts, investor/user review, a decision calendar after recording, three improvement iterations, and a concrete reason to return. This is authorized refinement of the standalone prototype. FinTorro's AskChartPropFunding and TradingViewLiveChart were inspected as references only: they use symbol entry, backend validation and an iframe, not the requested complete autocomplete. No production code will be copied.
+
+Product decision: capture remains the core voice task. An optional, clearly bounded offline instrument catalogue supports ticker/name search, exchange-qualified selection and custom labels without keys. Charts load only when requested, use TradingView's external iframe and attribution, and cannot block recording. They are current reference context, not a historical snapshot or evidence read by the app. Keep widget availability and latency claims qualified. Add only its specific frame origin to CSP.
+
+Iteration 1: implement asset context, retain it in drafts/entries, improve incomplete confirmation and targeted re-recording. A check icon must not imply speech accuracy. Never invent what the user meant from the screenshot.
+Iteration 2: show a compact decision calendar immediately after save, provide a month calendar and company/text search, add an optional check-in cue and a next-decision action preserving the instrument. Show the previous reason on linked follow-up capture; preserve it as an independent original entry. Home offers a real reason to return: see what you believed last time, record what changed before acting. No fabricated streaks, recommendations, prices or notifications.
+Iteration 3: unit and browser coverage for picker keyboard use, custom/empty search, persistence, chart failure, correction, linked next decisions and calendar; real Docker speech regression and mobile visual QA. Reconcile README, release evidence and dependency disclosures. Preserve v0.1.0; publish a new version only after verification.
+
+Acceptance: TS finds TSLA/Tesla with exchange; selection is optional; unsubmitted search is never treated as selected. Asset survives refresh and is visible in journal search. Custom labels do not imply validated tickers or charts. Missing reasons prevent save with a visible explanation; specific re-recording changes only its target. Calendar highlights saved dates and opens those entries. Existing entries without new fields still work. Third-party chart failure leaves the microphone/save path usable. No human-language validation or hackathon-completion claims without evidence.
+
+
+Evening progress: iterations 1 and 2 implemented; iteration 3 repaired keyboard focus after selection and shortened mobile confirmation following visual inspection. Linked saved entries can reopen the original reason. Local verification: 11 tests, 27 browser checks, production build and real-engine synthetic-audio browser smoke passed. Provider iframe rendered Tesla through the narrow CSP, and provider failure does not block capture in automated tests. Updated pitch/dependency disclosures and release documentation. Pending: inspect final PDF rendering, publish the explicit diff, wait for Linux Docker/WebKit CI, then record exact source/release refs. This checkout is dirty with only this increment; v0.1.0 is preserved.

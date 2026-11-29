@@ -49,6 +49,9 @@ import {
 } from "./storage.js";
 import { useRecorder } from "./useRecorder.js";
 import { COPY } from "./i18n.js";
+import {AssetPicker, ChartContext} from "./features/asset-context/AssetContext.jsx";
+import {matchesEntry} from "./features/asset-context/assets.js";
+import DecisionWeek from "./features/decision-calendar/DecisionWeek.jsx";
 const Icon = ({ icon: Component, ...props }) => (
   <Component size={20} strokeWidth={1.7} aria-hidden="true" {...props} />
 );
@@ -81,6 +84,8 @@ export default function App() {
   const [locale, setLocale] = useState("en"),
     [language, setLanguage] = useState("auto");
   const t = COPY[locale];
+  const [homeAsset,setHomeAsset]=useState(null), [journalQuery,setJournalQuery]=useState("");
+  const recordingTarget=useRef(null);
   const [view, setView] = useState("home"),
     [phase, setPhase] = useState("ready");
   const [draft, setDraft] = useState(null),
@@ -173,8 +178,9 @@ export default function App() {
     setError("");
     setNotice("");
   }, [view]);
-  function start(example = null) {
-    setDraft(newDraft(example));
+  function start(example = null, previous = null) {
+    recordingTarget.current=null;
+    setDraft({...newDraft(example), asset:previous ? previous.asset || null : (!example ? homeAsset : null), previousEntryId:previous?.id || null});
     setInput("");
     setReflection(null);
     setPhase("ready");
@@ -192,9 +198,12 @@ export default function App() {
   async function openJournal() {
     setEntries(await listEntries());
     setDay("");
+    setJournalQuery("");
     setView("journal");
   }
   function openEntry(e) {
+    window.scrollTo(0, 0);
+    setNotice("");
     setEntry(e);
     setReflection(null);
     setEditing(false);
@@ -335,6 +344,14 @@ export default function App() {
   }
   const audio = useRecorder(
     (text) => {
+      const target=recordingTarget.current;
+      recordingTarget.current=null;
+      if (target && view === "capture") {
+        setDraft(d=>({...d,[target]:text,transcript: d.transcript ? `${d.transcript}\nCorrection (${target}): ${text}` : text,
+          history:[...(d.history || []),{id:crypto.randomUUID(),text}]}));
+        setPhase("confirming");setError("");setNotice(`Updated ${target}. Check it before saving.`);
+        return;
+      }
       void receive(text).catch(() =>
         setError("That action could not be saved. Please try again."),
       );
@@ -343,6 +360,10 @@ export default function App() {
     language,
   );
   const audioBusy = audio.status !== "idle";
+  function recordField(target) { recordingTarget.current=target;setError("");void audio.start(); }
+  function showCalendar(key, dayOnly=false) {
+    setJournalQuery("");setMonth(key.slice(0,7));setDay(dayOnly?key:"");setJournalMode("calendar");setView("journal");
+  }
   function speak(text) {
     if (!("speechSynthesis" in window)) {
       setError("Read aloud is not available in this browser.");
@@ -395,7 +416,9 @@ export default function App() {
   const sorted = [...entries].sort((a, b) =>
     b.committedAt.localeCompare(a.committedAt),
   );
-  const displayed = sorted.filter((e) => !day || dateKey(e) === day);
+  const displayed = sorted.filter((e) => (!day || dateKey(e) === day) && matchesEntry(e,journalQuery));
+  const previousDecision = draft?.previousEntryId ? entries.find(e=>e.id===draft.previousEntryId) : null;
+  const savedPrevious = entry?.previousEntryId ? entries.find(e=>e.id===entry.previousEntryId) : null;
   const changeMonth = (n) => {
     const [y, m] = month.split("-").map(Number);
     setMonth(new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7));
@@ -403,7 +426,7 @@ export default function App() {
   };
   const recordingLabel =
     audio.status === "recording"
-      ? `${locale === "hi" ? "सुन रहे हैं" : "Listening"} · ${secondsLabel(audio.seconds)} / 1:00`
+      ? `${recordingTarget.current ? `Recording ${recordingTarget.current}` : locale === "hi" ? "सुन रहे हैं" : "Listening"} · ${secondsLabel(audio.seconds)} / 1:00`
       : audio.status === "transcribing"
         ? t.waiting
         : audio.status === "requesting"
@@ -463,6 +486,7 @@ export default function App() {
               <div>
                 <h1>{t.title}</h1>
                 <p className="lead">{t.subtitle}</p>
+                <AssetPicker asset={homeAsset} onChange={setHomeAsset} locale={locale} allowChart={false}/>
                 <button
                   className="primary big"
                   onClick={() => {
@@ -536,6 +560,16 @@ export default function App() {
                 </button>
               </div>
             )}
+            {sorted.length > 0 && <section className="return-section">
+              <span className="eyebrow">BEFORE YOUR NEXT DECISION</span>
+              <h2>See what you believed last time.</h2>
+              <p>New information? A new trade? Record what changed before you act.</p>
+              <div className="return-cards">{sorted.slice(0,2).map(e=><article className="return-card" key={e.id}>
+                <small>{e.asset?.symbol || e.asset?.name || (e.example?`${EXAMPLES[e.example].name} · fictional example`:'Your decision')} · {formatDate(e.committedAt,!!e.example)}</small>
+                <h3>{e.decision}</h3><p>{e.checkIn ? `Check in: ${e.checkIn}` : 'When you decide again, keep the reason before the outcome.'}</p>
+                <div className="actions"><button className="text-button" onClick={()=>openEntry(e)}>Revisit reason</button><button className="secondary" onClick={()=>start(null,e)}>Record next decision</button></div>
+              </article>)}</div>
+            </section>}
             <section className="examples">
               <div className="section-heading">
                 <div>
@@ -619,6 +653,11 @@ export default function App() {
                   : t.speak}
               </p>
             </div>
+            {previousDecision && <aside className="previous-reason">
+              <span className="eyebrow">LAST TIME · {formatDate(previousDecision.committedAt,!!previousDecision.example)}</span>
+              <p>“{previousDecision.reason}”</p><small>What has changed? This new decision will not overwrite your earlier words.</small>
+            </aside>}
+            {phase === "confirming" ? <details className="confirmation-context"><summary>{draft.asset?.symbol || draft.asset?.name || "Company or instrument"} · optional context</summary><AssetPicker asset={draft.asset} locale={locale} disabled={busy||audioBusy} onChange={asset=>setDraft(d=>({...d,asset}))}/></details> : <AssetPicker asset={draft.asset} locale={locale} disabled={busy||audioBusy} onChange={asset=>setDraft(d=>({...d,asset}))}/>}
             {draft.example && phase !== "confirming" && (
               <aside className="example-prompt">
                 <span className="eyebrow">
@@ -635,16 +674,16 @@ export default function App() {
               <section className="paper confirmation">
                 <div className="card-kicker">
                   <span className="round-icon">
-                    <Icon icon={Check} />
+                    <Icon icon={Headphones} />
                   </span>
                   <div>
                     <strong>{t.check}</strong>
-                    <small>Nothing is confirmed until you save.</small>
+                    <small>Speech can be misheard. Edit a field or record it again before saving.</small>
                   </div>
                 </div>
-                <label>
-                  {t.decision}
+                <div className="field-heading"><label htmlFor="confirmed-decision">{t.decision}</label><button className="text-button field-record" disabled={busy||audioBusy} onClick={()=>recordField("decision")}><Icon icon={Mic}/> Record decision again</button></div>
                   <textarea
+                    id="confirmed-decision"
                     aria-label={t.decision}
                     rows={2}
                     value={draft.decision}
@@ -652,10 +691,10 @@ export default function App() {
                       setDraft({ ...draft, decision: e.target.value })
                     }
                   />
-                </label>
-                <label>
-                  {t.reason}
+
+                <div className="field-heading"><label htmlFor="confirmed-reason">{t.reason}</label><button className="text-button field-record" disabled={busy||audioBusy} onClick={()=>recordField("reason")}><Icon icon={Mic}/> {draft.reason?"Record reason again":"Speak your reason"}</button></div>
                   <textarea
+                    id="confirmed-reason"
                     aria-label={t.reason}
                     rows={2}
                     placeholder={t.required}
@@ -664,12 +703,37 @@ export default function App() {
                       setDraft({ ...draft, reason: e.target.value })
                     }
                   />
-                </label>
+
                 {!draft.reason && (
                   <p className="inline-prompt">
                     {t.required} Speak or type your reason below.
                   </p>
                 )}
+                <Photos
+                  items={draft.attachments}
+                  remove={(id) =>
+                    setDraft({
+                      ...draft,
+                      attachments: draft.attachments.filter((a) => a.id !== id),
+                    })
+                  }
+                />
+                <button
+                  className="primary save"
+                  disabled={busy || audioBusy || !!validateDraft(draft)}
+                  aria-describedby="save-requirements"
+                  onClick={() => void save()}
+                >
+                  <Icon icon={busy ? Loader2 : Check} />
+                  {busy ? "Saving…" : t.save}
+                </button>
+                <small id="save-requirements" className="save-requirements">{validateDraft(draft) || "Save once. Return to these words when you decide again."}</small>
+                <details className="check-in-field">
+                  <summary>A reason to return · optional</summary>
+                  <label>When will you revisit this?
+                    <input value={draft.checkIn || ""} maxLength={200} placeholder="After quarterly results, before my next trade…" onChange={e=>setDraft(d=>({...d,checkIn:e.target.value}))}/>
+                  </label><small>Saved as a personal cue. This prototype does not send reminders.</small>
+                </details>
                 <details
                   className="optional"
                   open={!!draft.duration || !!draft.loss}
@@ -726,23 +790,7 @@ export default function App() {
                     {speaking ? t.stopRead : t.read}
                   </button>
                 </details>
-                <Photos
-                  items={draft.attachments}
-                  remove={(id) =>
-                    setDraft({
-                      ...draft,
-                      attachments: draft.attachments.filter((a) => a.id !== id),
-                    })
-                  }
-                />
-                <button
-                  className="primary save"
-                  disabled={busy || audioBusy}
-                  onClick={() => void save()}
-                >
-                  <Icon icon={busy ? Loader2 : Check} />
-                  {busy ? "Saving…" : t.save}
-                </button>
+
               </section>
             ) : (
               <section className="capture-empty">
@@ -817,13 +865,19 @@ export default function App() {
                 </p>
               </div>
             </div>
+            <DecisionWeek entry={entry} entries={entries} onDay={key=>showCalendar(key,true)} onMonth={key=>showCalendar(key)}/>
             <section className="paper original">
+              {entry.asset && <div className="entry-asset"><strong>{entry.asset.symbol || entry.asset.name}</strong><span>{entry.asset.symbol?entry.asset.name:''} {entry.asset.exchange?`· ${entry.asset.exchange}`:'· Personal label'}</span></div>}
               <span className="eyebrow">01 · {t.then}</span>
               <h2>{entry.decision}</h2>
               <p className="reason">
                 <span>{t.savedReason}</span>
                 {entry.reason}
               </p>
+              {entry.checkIn && <div className="check-in-cue"><strong>Your next check-in</strong><p>{entry.checkIn}</p></div>}
+              {savedPrevious && <aside className="previous-reason"><span className="eyebrow">YOUR EARLIER REASON</span><p>“{savedPrevious.reason}”</p><button className="text-button" disabled={busy||audioBusy} onClick={()=>openEntry(savedPrevious)}>Open earlier decision</button></aside>}
+              <div className="next-decision"><p>Before you act again, record what has changed.</p><button className="secondary" disabled={busy||audioBusy} onClick={()=>start(null,entry)}>Record next decision</button></div>
+              {entry.asset && <ChartContext key={entry.id} asset={entry.asset}/>}
               <details>
                 <summary>{t.quote}</summary>
                 <blockquote>{entry.originalTranscript}</blockquote>
@@ -1126,6 +1180,9 @@ export default function App() {
                 {t.new}
               </button>
             </div>
+            <label className="journal-search">Find a decision or company
+              <input type="search" value={journalQuery} placeholder="Tesla, INFY, quarterly results…" onChange={e=>{setJournalQuery(e.target.value);setDay("");}}/>
+            </label>
             <div className="journal-toolbar">
               <div className="segmented">
                 <button
@@ -1253,6 +1310,7 @@ export default function App() {
                         : "Your decision"}{" "}
                       · {e.reflections.length ? "Reflected" : "Saved"}
                     </small>
+                    {e.asset && <span className="entry-asset-label">{e.asset.symbol || e.asset.name}{e.asset.exchange?` · ${e.asset.exchange}`:''}</span>}
                     <strong>{e.decision}</strong>
                     <span>{e.reason}</span>
                   </span>
@@ -1263,9 +1321,9 @@ export default function App() {
             {!displayed.length && (
               <div className="empty-journal">
                 <Icon icon={BookOpen} size={36} />
-                <h2>{day ? "No decisions on this day" : t.empty}</h2>
+                <h2>{journalQuery ? "No matching decisions" : day ? "No decisions on this day" : t.empty}</h2>
                 <p>
-                  {day
+                  {journalQuery ? "Try another company, ticker or phrase, or clear the search." : day
                     ? "Choose another day, or clear the filter."
                     : "Capture a decision today. Return when you have a little more perspective."}
                 </p>
@@ -1384,7 +1442,7 @@ export default function App() {
                 busy || ["requesting", "transcribing"].includes(audio.status)
               }
               onClick={() =>
-                audio.status === "recording" ? audio.stop() : void audio.start()
+                audio.status === "recording" ? audio.stop() : (recordingTarget.current=null, void audio.start())
               }
             >
               <Icon
@@ -1447,6 +1505,9 @@ export default function App() {
               processing. With local Docker, that server is on your computer.
               With a hosted version, audio leaves your device. Failed recordings
               stay in page memory only for retry.
+            </p>
+            <p>
+              Charts load only when you choose View reference chart. That requests the selected symbol from TradingView, an external service. Your decision and transcript are not sent to the chart provider. Charts are not saved snapshots.
             </p>
             <p>
               Photos are saved as context only. We do not read their contents.

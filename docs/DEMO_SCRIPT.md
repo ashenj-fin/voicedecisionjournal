@@ -14,7 +14,7 @@ Say “Review sample trades”, then “Did I wait?” Explain: “The 10:05 ope
 Choose new decision/Home, then Meera. Speak: “Price gir gaya, but I'll wait for the quarterly results. I want to see whether sales recover.” Check and save. Tap Jump to results day. Ask “Why did I wait?” Show the actual stored words. “No trade happened here, but the reason is still worth remembering.”
 
 ## 1:55–2:20 — Trust
-Refresh, open journal and retrieve an entry. Show that the saved words survived. Add a short spoken reflection; confirm it. Point out that the original is unchanged. Briefly show typing as a fallback, honestly labelled.
+Refresh, open the decision calendar and retrieve an entry. Show that the saved words survived. Tap Record next decision: the earlier reason is visible before a new choice. Explain “Before acting again, I can see what I believed last time.” Briefly show typing as a fallback, honestly labelled. A reflection can be shown if time permits. Do not add a chart tour at the expense of the voice demonstration.
 
 ## 2:20–2:40 — Users and next step
 “This prototype runs from Docker without API keys. It keeps entries on this browser and processes audio using a local speech model. Our proposed next step is a 50-person pilot, measuring whether people return to their reasons. We have not yet proven habit change or better returns.”

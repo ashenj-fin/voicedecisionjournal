@@ -19,6 +19,9 @@ export function newDraft(example = null, now = new Date()) {
   return {
     id: crypto.randomUUID(),
     example,
+    asset: null,
+    checkIn: "",
+    previousEntryId: null,
     transcript: "",
     decision: "",
     reason: "",
