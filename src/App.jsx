@@ -476,7 +476,7 @@ export default function App() {
                 </button>
                 <button className="text-button" onClick={() => start()}>
                   {t.type}
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </button>
                 <div className="hero-notes">
                   <span>
