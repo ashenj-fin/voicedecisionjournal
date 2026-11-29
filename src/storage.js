@@ -68,7 +68,18 @@ export async function saveOnce(entry) {
 }
 export const writeDraft = async (draft) => {
   const stored = await encode(draft);
-  return transact("drafts", "readwrite", (s) => s.put({id:"current", value:stored}));
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    // A delayed photo autosave must not recreate a draft after confirmation.
+    const tx = db.transaction(["entries", "drafts"], "readwrite");
+    const put = () => tx.objectStore("drafts").put({id:"current", value:stored});
+    if (stored.id) {
+      const existing = tx.objectStore("entries").get(stored.id);
+      existing.onsuccess = () => { if (!existing.result) put(); };
+    } else put();
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = tx.onabort = () => { db.close(); reject(tx.error || new Error("Draft storage failed")); };
+  });
 };
 export const readDraft = () =>
   transact("drafts", "readonly", (s) => s.get("current")).then(d => d ? {...d,value:decode(d.value)} : d);

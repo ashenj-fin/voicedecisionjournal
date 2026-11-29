@@ -104,5 +104,7 @@ test("IndexedDB confirmation is atomic, duplicate calls preserve original and re
   assert.equal(all.length, 1);
   assert.equal(all[0].originalTranscript, e.originalTranscript);
   assert.equal(await readDraft(), undefined);
+  await writeDraft({...e, transcript:"late autosave"});
+  assert.equal(await readDraft(), undefined);
   await resetAll();
 });
