@@ -1,0 +1,16 @@
+services:
+  journal:
+    build: .
+    ports:
+      - "3000:3000"
+    init: true
+    restart: unless-stopped
+    mem_limit: 4g
+    cpus: 4
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

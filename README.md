@@ -1,0 +1,58 @@
+# VoiceDecisionJournal
+
+**Remember why you decided.** A voice-first decision journal for India. Speak your decision while the reason is fresh, confirm it, and return to your original words alongside what happened later.
+
+## Start the judge build
+
+```sh
+git clone https://github.com/ashenj-fin/voicedecisionjournal.git
+cd voicedecisionjournal
+docker compose up
+```
+
+Open **http://localhost:3000/voicedecisionjournal/**. The root port redirects to the application. No `.env`, account, API key or GPU is required. First startup builds the image and downloads the pinned open-source speech model (roughly 500 MB); allow several minutes and internet access during build. A built image performs transcription without an external model API. Allow 4 GB RAM / 4 CPU cores for the container; latency depends on hardware. Readiness is visible in the composer. Use `docker compose down` to stop.
+
+Desktop microphone works on localhost. Phones require an HTTPS deployment (ordinary HTTP LAN addresses cannot use the microphone). MediaRecorder-compatible browsers are required; typing remains available when permissions or speech fail.
+
+## Try the complete flow
+
+1. Record your own decision, or choose a clearly labelled fictional example.
+2. Tap the microphone, speak, and tap stop. Review the actual transcript. Add a reason if missing.
+3. Say **save it**, or tap **Save decision**. Confirmed entries persist on this browser.
+4. Open **My journal**. Return to an entry, speak a reflection and confirm it.
+
+**Arjun:** “Chaar hazaar ka loss hua. I want to win it back. Start a ten-minute break.” Confirm, then “Review sample trades” and “Did I wait?” The second trade's opening at 10:05 is three minutes after the 10:02 decision: seven minutes early. Before saving, “Five, not ten” changes only the duration; the same record is two minutes early. The sample loss-limit calculation is explicitly fictional, not a real firm compliance check.
+
+**Meera:** “Price gir gaya, but I’ll wait for the quarterly results. I want to see whether sales recover.” Save, jump to results day, then ask “Why did I wait?” The app retrieves the saved words; reflections are appended separately.
+
+Examples do not substitute fake speech recognition. Their suggested words must be spoken or typed. A user can enter an unrelated decision. Parsing is deliberately bounded; check or edit fields before confirmation. English/Hindi UI is included. Telugu speech and mixed-language recognition require speaker evaluation; no universal accuracy claim is made.
+
+## Privacy and limits
+
+Entries, photos and drafts live in IndexedDB on this browser, without cloud sync. Clearing site data removes them. Photos are context only, not OCR. Audio goes to the same-origin transcription server: local Docker means your computer; a hosted deployment means audio leaves your device. The server deletes temporary recordings after processing and does not log transcripts. Failed recordings remain only in page memory for retry. No account, telemetry, investment advice, broker execution or guaranteed background alarm.
+
+Saved wording is preserved. Corrections create dated revisions and reflections are separate. Entry IDs make repeated confirmation idempotent. Confirmation establishes the start of a real break; demo dates are explicitly simulated. The journal is personal memory, not tamper-proof evidence.
+
+## Development
+
+```sh
+npm ci
+npm test
+npm run build
+npm run test:e2e
+```
+
+Local Playwright uses installed Chrome; CI installs Chromium. Browser tests use typed input for deterministic flow checks and must not be reported as real speech testing. CI separately tests real speech-engine inference with explicitly synthetic speech.
+
+For frontend work: `npm run dev` (port 5173). Its API proxy expects a backend at port 3000. For local Python: create a Python 3.11 venv, install `server/requirements.txt`, download the pinned model into a local directory, then set `MODEL_DIR` to that directory and run `uvicorn server.app:app --host 127.0.0.1 --port 3000 --no-access-log`. Docker is the canonical reproducible setup.
+
+## Build and verification evidence
+
+- [Actions](https://github.com/ashenj-fin/voicedecisionjournal/actions): clean Linux Docker build, actual engine transcription, silence/error/cleanup tests and responsive browser journeys.
+- [Verification report](docs/VERIFICATION.md): exact coverage and remaining human checks.
+- [Pitch PDF](output/pdf/voicedecisionjournal-pitch.pdf)
+- [Demo recording guide](docs/DEMO_SCRIPT.md): final video must be recorded with the founder's actual voice and uploaded to YouTube.
+- [Submission checklist](docs/SUBMISSION.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+No production FinTorro source, credentials or data are included. Built independently for the hackathon. The implementation uses React, FastAPI and local faster-whisper; it does not integrate the Wispr Flow SDK. Any actual use of Wispr Flow as a build dictation tool must be documented by the founder; this repository does not claim unverified usage.
