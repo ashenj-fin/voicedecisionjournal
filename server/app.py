@@ -23,6 +23,8 @@ inference_lock = asyncio.Lock()
 def load_model():
     global model, model_failed
     try:
+        import onnxruntime
+        onnxruntime.disable_telemetry_events()
         from faster_whisper import WhisperModel
         model = WhisperModel(MODEL_DIR, device='cpu', compute_type='int8',
                              cpu_threads=min(4, os.cpu_count() or 2), local_files_only=True)

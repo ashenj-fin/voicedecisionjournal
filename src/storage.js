@@ -28,12 +28,23 @@ export async function transact(store, mode, operation) {
     };
   });
 }
+// ArrayBuffers avoid Blob persistence limitations in some WebKit ports.
+async function encode(value) {
+  return { ...value, attachments: await Promise.all((value.attachments || []).map(async ({blob, ...item}) => ({...item, bytes: await blob.arrayBuffer(), mime: blob.type}))) };
+}
+function decode(value) {
+  if (!value) return value;
+  return {...value, attachments: (value.attachments || []).map(({bytes, mime, ...item}) => bytes ? {...item, blob: new Blob([bytes], {type:mime})} : item)};
+}
 export const listEntries = () =>
-  transact("entries", "readonly", (s) => s.getAll());
-export const writeEntry = (entry) =>
-  transact("entries", "readwrite", (s) => s.put(entry));
+  transact("entries", "readonly", (s) => s.getAll()).then(items => items.map(decode));
+export const writeEntry = async (entry) => {
+  const stored = await encode(entry);
+  return transact("entries", "readwrite", (s) => s.put(stored));
+};
 // Add, rather than put, protects an existing confirmed original from retries.
 export async function saveOnce(entry) {
+  const stored = await encode(entry);
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(["entries", "drafts"], "readwrite");
@@ -41,8 +52,8 @@ export async function saveOnce(entry) {
     let result = entry;
     const read = s.get(entry.id);
     read.onsuccess = () => {
-      if (read.result) result = read.result;
-      else s.add(entry);
+      if (read.result) result = decode(read.result);
+      else s.add(stored);
       tx.objectStore("drafts").delete("current");
     };
     tx.oncomplete = () => {
@@ -55,12 +66,12 @@ export async function saveOnce(entry) {
     };
   });
 }
-export const writeDraft = (draft) =>
-  transact("drafts", "readwrite", (s) =>
-    s.put({ id: "current", value: draft }),
-  );
+export const writeDraft = async (draft) => {
+  const stored = await encode(draft);
+  return transact("drafts", "readwrite", (s) => s.put({id:"current", value:stored}));
+};
 export const readDraft = () =>
-  transact("drafts", "readonly", (s) => s.get("current"));
+  transact("drafts", "readonly", (s) => s.get("current")).then(d => d ? {...d,value:decode(d.value)} : d);
 export const clearDraft = () =>
   transact("drafts", "readwrite", (s) => s.delete("current"));
 export const removeEntry = (id) =>

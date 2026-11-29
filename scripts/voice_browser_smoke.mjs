@@ -7,7 +7,11 @@ const browser = await chromium.launch({args:[
 ]});
 try {
   const page = await browser.newPage();
+  page.on('pageerror', e => console.log('PAGE ERROR:', e.message));
+  page.on('console', m => { if (m.type()==='error') console.log('BROWSER ERROR:', m.text()); });
+  page.on('response', r => { if(r.status()>=400) console.log('HTTP:',r.status(),r.url()); });
   await page.goto('http://127.0.0.1:3000/voicedecisionjournal/');
+  console.log('Page status:', await page.title());
   await page.getByRole('button', {name:'Type instead', exact:true}).click();
   await page.getByLabel('Speech language').selectOption('en');
   await page.getByRole('button', {name:'Record reply', exact:true}).click();
