@@ -2,6 +2,8 @@
 
 **Remember why you decided.** A voice-first decision journal for India. Speak your decision while the reason is fresh, confirm it, and return to your original words alongside what happened later.
 
+![VoiceDecisionJournal home screen](output/screenshots/home-desktop.png)
+
 ## Start the judge build
 
 ```sh
@@ -44,7 +46,21 @@ npm run test:e2e
 
 Local Playwright uses installed Chrome; CI installs Chromium. Browser tests use typed input for deterministic flow checks and must not be reported as real speech testing. CI separately tests real speech-engine inference with explicitly synthetic speech.
 
-For frontend work: `npm run dev` (port 5173). Its API proxy expects a backend at port 3000. For local Python: create a Python 3.11 venv, install `server/requirements.txt`, download the pinned model into a local directory, then set `MODEL_DIR` to that directory and run `uvicorn server.app:app --host 127.0.0.1 --port 3000 --no-access-log`. Docker is the canonical reproducible setup.
+For frontend work: `npm run dev` (port 5173). Its API proxy expects a backend at port 3000. For local Python (Docker remains the canonical judge setup):
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/pip install -r server/requirements.txt
+npm ci && npm run build
+MODEL_DIR="$PWD/models/small" .venv/bin/python server/download_model.py
+MODEL_DIR="$PWD/models/small" .venv/bin/uvicorn server.app:app --host 127.0.0.1 --port 3000 --no-access-log
+```
+
+The first download requires internet; inference uses the downloaded weights. If the Hugging Face accelerated transfer stalls, retry the download with `HF_HUB_DISABLE_XET=1`.
+
+## Release
+
+**v0.1.0** — application revision `eec6106471c11408d8b00e1a02e0ec268fc5927d`; see [release notes](docs/RELEASE.md). The release tag also contains the final handover and previews.
 
 ## Build and verification evidence
 
