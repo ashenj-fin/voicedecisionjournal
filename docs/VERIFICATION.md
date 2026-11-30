@@ -66,3 +66,12 @@ Built-in generated illustration is bundled locally with explicit dimensions and 
 ## Human hero and persistent header — 30 November
 
 New microphone-in-notebook SVG replaces the ambiguous waveform/chart mark in the header and favicon. Bundled generated male-subject hero replaces the object illustration; original generated files and prompt history are documented. Production build and 11 unit/storage tests passed. Browser checks at 320, 390, 768 and 1280px verified image loading, no horizontal overflow, sticky header top=0 after scroll, visible section anchors on desktop, privacy modal above header and typed capture/save. Inspected logo at rendered size, mobile scrolled-header screenshot and human hero. Existing speech and physical-device limitations remain unchanged.
+
+
+## Attachments and daily calendar events — 30 November
+
+Production build and 13 unit/storage/calendar checks passed. Final full Chrome browser suite: 36 passed across desktop, iPhone-sized and Android-sized contexts. New checks exercise the actual plus disclosure/file chooser, screenshot save and refresh, direct header-calendar retrieval, byte-for-byte attachment preservation, multiple decisions on one date, historical months, Today, search jumping to older matches, and draft resume without fabricating saved records. Initial new test exposed an accessible-name mismatch caused by the upload button subtitle; an explicit upload action label fixed it. Subsequent full and focused runs passed.
+
+Visual checks at 320, 390 and 1280px confirmed no horizontal page overflow, usable attachment menu and saved-image display. The 390/1280px screenshots use isolated synthetic entries; demo entries are labelled. Desktop cells show event chips with time/attachment cues; mobile uses counts with a selected-day agenda. Saved previews contain the full image rather than cropping it. Existing IndexedDB schema, photo serialization and stored user data were not changed. A screenshot showing zero entries was not treated as proof of storage failure; explicit draft/no-save and empty-month recovery now explain those states.
+
+No Google Calendar integration, cloud sync, PDF/CSV ingestion or image analysis was added. Physical-device and real interrupted-microphone checks remain outstanding. This is local/source verification, not a new Linux Docker release or production deployment.

@@ -63,6 +63,12 @@ MODEL_DIR="$PWD/models/small" .venv/bin/uvicorn server.app:app --host 127.0.0.1 
 
 The first download requires internet; inference uses the downloaded weights. If the Hugging Face accelerated transfer stalls, retry the download with `HF_HUB_DISABLE_XET=1`.
 
+## Attachments and decision calendar
+
+In capture, choose **+ → Add photo or screenshot**. Up to three JPEG/PNG/WebP images (5 MB each) are saved with that decision, survive refresh, and can be opened at full size from the entry. Finish recording before choosing a file. Image contents are not extracted or analysed.
+
+Use **Decision calendar** in the header to open your latest saved date. Desktop month cells contain clickable decision titles, times and attachment indicators; on mobile, choose a date and use the readable day list below it. Today, month navigation and search help find other entries. An unfinished draft is explicitly separate from a saved decision and has a Resume draft action. My journal opens the list. Both views use the same browser-local records; existing entries and attachments are preserved.
+
 ## Visual identity
 
 Voice Decision Journal uses an original vector mark: a microphone inside a notebook outline, meaning “speak it, keep it”. It contains no company or personal signature. Orange/charcoal colours, Nunito Sans and the clean section structure continue across capture, calendar and saved entries. The SVG is authored within this project and also serves as the favicon. Storage remains browser-local; the short interface notice links to complete privacy details. An original generated human scene of a man recording a voice note beside his laptop and journal introduces the hero; a divider separates it from the next-decision CTA and consolidated future-self section. The header remains visible as you scroll. See THIRD_PARTY_NOTICES.md for the asset and generation prompts.

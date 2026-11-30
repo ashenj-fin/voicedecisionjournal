@@ -8,3 +8,5 @@ import App from "./App.jsx";
 import "./style.css";
 import "./features/journal-home/brand.css";
 createRoot(document.getElementById("root")).render(<App />);
+
+import "./features/decision-calendar/calendar.css";

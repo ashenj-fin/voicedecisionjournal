@@ -8,8 +8,6 @@ import {
   Plus,
   BookOpen,
   Check,
-  ChevronLeft,
-  ChevronRight,
   CalendarDays,
   List,
   Volume2,
@@ -54,6 +52,9 @@ import decisionMark from "./features/journal-home/decision-mark.svg";
 import heroIllustration from "./features/journal-home/decision-hero-human.png";
 import {HowItWorks,NextDecision,FutureSelf} from "./features/journal-home/HomeSections.jsx";
 import DecisionWeek from "./features/decision-calendar/DecisionWeek.jsx";
+import DecisionMonth from "./features/decision-calendar/DecisionMonth.jsx";
+import {latestDay,todayKey} from "./features/decision-calendar/calendar.js";
+import AttachmentPicker from "./features/decision-attachments/AttachmentPicker.jsx";
 const Icon = ({ icon: Component, ...props }) => (
   <Component size={20} strokeWidth={1.7} aria-hidden="true" {...props} />
 );
@@ -106,12 +107,11 @@ export default function App() {
   const [journalMode, setJournalMode] = useState(() =>
     matchMedia("(min-width:900px)").matches ? "calendar" : "list",
   );
-  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7)),
+  const [month, setMonth] = useState(()=>todayKey().slice(0, 7)),
     [day, setDay] = useState("");
   const [now, setNow] = useState(Date.now()),
     [ready, setReady] = useState(null);
   const lock = useRef(false),
-    fileRef = useRef(null),
     inputRef = useRef(null);
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -197,11 +197,21 @@ export default function App() {
     setReflection(null);
     setEditing(false);
   }
-  async function openJournal() {
-    setEntries(await listEntries());
-    setDay("");
+  async function openJournal(calendar=false) {
+    const all=await listEntries();
+    setEntries(all);
+    setResume(draft || (await readDraft())?.value || null);
+    const key=latestDay(all);
+    setMonth(key.slice(0,7));
+    setDay(calendar&&all.length?key:"");
+    setJournalMode(calendar?"calendar":"list");
     setJournalQuery("");
     setView("journal");
+  }
+  function resumeDecision(){
+    const pending=draft || resume;
+    if(!pending)return;
+    setDraft(pending);setPhase(pending.transcript?"confirming":"ready");setView("capture");
   }
   function openEntry(e) {
     window.scrollTo(0, 0);
@@ -394,6 +404,7 @@ export default function App() {
         continue;
       }
       setDraft((d) => {
+        if(!d)return d;
         if (d.attachments.length >= 3) {
           setError("You can add up to three photos to a decision.");
           return d;
@@ -418,7 +429,9 @@ export default function App() {
   const sorted = [...entries].sort((a, b) =>
     b.committedAt.localeCompare(a.committedAt),
   );
-  const displayed = sorted.filter((e) => (!day || dateKey(e) === day) && matchesEntry(e,journalQuery));
+  const matching = sorted.filter(e=>matchesEntry(e,journalQuery));
+  const displayed = matching.filter(e=>(!day || dateKey(e)===day) && (journalMode!=="calendar" || dateKey(e).startsWith(month)));
+  const pendingDraft=draft || resume;
   const previousDecision = draft?.previousEntryId ? entries.find(e=>e.id===draft.previousEntryId) : null;
   const savedPrevious = entry?.previousEntryId ? entries.find(e=>e.id===entry.previousEntryId) : null;
   const changeMonth = (n) => {
@@ -449,7 +462,7 @@ export default function App() {
           {view === "home" && <a className="home-nav-link" href="#how-it-works">How it works</a>}
           <button
             aria-label={t.journal}
-            className={view === "journal" ? "nav active" : "nav"}
+            className={view === "journal" && journalMode === "list" ? "nav active" : "nav"}
             onClick={() =>
               void openJournal().catch(() =>
                 setError("Could not open the journal."),
@@ -461,6 +474,7 @@ export default function App() {
             <span>{t.journal}</span>
             {entries.length > 0 && <b>{entries.length}</b>}
           </button>
+          <button className={`nav calendar-nav ${view==="journal"&&journalMode==="calendar"?"active":""}`} aria-label="Decision calendar" title="Decision calendar" disabled={audioBusy||busy} onClick={()=>void openJournal(true).catch(()=>setError("Could not open the decision calendar."))}><Icon icon={CalendarDays}/><span>Decision calendar</span></button>
           <select
             aria-label="Interface language"
             value={locale}
@@ -843,6 +857,7 @@ export default function App() {
                 <span>{t.savedReason}</span>
                 {entry.reason}
               </p>
+              <Photos items={entry.attachments} />
               {entry.checkIn && <div className="check-in-cue"><strong>Your next check-in</strong><p>{entry.checkIn}</p></div>}
               {savedPrevious && <aside className="previous-reason"><span className="eyebrow">YOUR EARLIER REASON</span><p>“{savedPrevious.reason}”</p><button className="text-button" disabled={busy||audioBusy} onClick={()=>openEntry(savedPrevious)}>Open earlier decision</button></aside>}
               <div className="next-decision"><p>Before you act again, record what has changed.</p><button className="secondary" disabled={busy||audioBusy} onClick={()=>start(null,entry)}>Record next decision</button></div>
@@ -858,7 +873,6 @@ export default function App() {
                   {speaking ? t.stopRead : t.read}
                 </button>
               </details>
-              <Photos items={entry.attachments} />
               {entry.deadline && (
                 <div className="timer">
                   <Icon icon={Clock3} />
@@ -1150,7 +1164,7 @@ export default function App() {
               </button>
             </div>
             <label className="journal-search">Find a decision or company
-              <input type="search" value={journalQuery} placeholder="Tesla, INFY, quarterly results…" onChange={e=>{setJournalQuery(e.target.value);setDay("");}}/>
+              <input type="search" value={journalQuery} placeholder="Tesla, INFY, quarterly results…" onChange={e=>{const query=e.target.value;setJournalQuery(query);setDay("");const found=entries.filter(item=>matchesEntry(item,query));if(journalMode==="calendar"&&found.length)setMonth(latestDay(found).slice(0,7));}}/>
             </label>
             <div className="journal-toolbar">
               <div className="segmented">
@@ -1177,82 +1191,9 @@ export default function App() {
                 {entries.length === 1 ? "decision" : "decisions"}
               </span>
             </div>
-            {journalMode === "calendar" && (
-              <section className="calendar paper">
-                <div className="calendar-top">
-                  <button
-                    className="icon-button"
-                    aria-label="Previous month"
-                    onClick={() => changeMonth(-1)}
-                  >
-                    <Icon icon={ChevronLeft} />
-                  </button>
-                  <h2>
-                    {new Date(`${month}-15T12:00:00`).toLocaleDateString(
-                      locale === "hi" ? "hi-IN" : "en-IN",
-                      { month: "long", year: "numeric" },
-                    )}
-                  </h2>
-                  <button
-                    className="icon-button"
-                    aria-label="Next month"
-                    onClick={() => changeMonth(1)}
-                  >
-                    <Icon icon={ChevronRight} />
-                  </button>
-                </div>
-                <div className="calendar-grid">
-                  {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-                    <span className="weekday" key={i}>
-                      {d}
-                    </span>
-                  ))}
-                  {Array.from(
-                    {
-                      length:
-                        (new Date(`${month}-01T12:00:00`).getDay() + 6) % 7,
-                    },
-                    (_, i) => (
-                      <span key={`blank${i}`} />
-                    ),
-                  )}
-                  {Array.from(
-                    {
-                      length: new Date(
-                        Number(month.slice(0, 4)),
-                        Number(month.slice(5)),
-                        0,
-                      ).getDate(),
-                    },
-                    (_, i) => {
-                      const key = `${month}-${String(i + 1).padStart(2, "0")}`;
-                      const count = entries.filter(
-                        (e) => dateKey(e) === key,
-                      ).length;
-                      return (
-                        <button
-                          key={key}
-                          className={`${day === key ? "selected-day" : ""} ${count ? "has-entry" : ""}`}
-                          aria-label={`${key}, ${count} decisions`}
-                          onClick={() => setDay(day === key ? "" : key)}
-                        >
-                          <span>{i + 1}</span>
-                          {count > 0 && (
-                            <small>
-                              {count}
-                              <span className="desktop-only">
-                                {" "}
-                                {count === 1 ? "note" : "notes"}
-                              </span>
-                            </small>
-                          )}
-                        </button>
-                      );
-                    },
-                  )}
-                </div>
-              </section>
-            )}
+            {pendingDraft&&<aside className="journal-draft"><div><strong>Your draft isn’t saved yet</strong><p>Confirm your decision to add it and its attachments to the calendar.</p></div><button className="secondary" onClick={resumeDecision}>Resume draft</button></aside>}
+            {journalMode === "calendar" && <DecisionMonth entries={matching} month={month} day={day} onDay={setDay} onMonth={changeMonth} onEntry={openEntry} locale={locale} hasAny={entries.length>0} onToday={()=>showCalendar(todayKey(),true)} onLatest={()=>showCalendar(latestDay(entries),true)}/>}
+            {journalMode==="calendar"&&<h2 className="agenda-heading">{day?new Date(`${day}T12:00:00`).toLocaleDateString(locale==="hi"?"hi-IN":"en-IN",{weekday:'long',day:'numeric',month:'long'}):'Decisions this month'}</h2>}
             {day && (
               <button className="text-button" onClick={() => setDay("")}>
                 Showing {day} · Clear filter <Icon icon={X} />
@@ -1282,6 +1223,7 @@ export default function App() {
                     {e.asset && <span className="entry-asset-label">{e.asset.symbol || e.asset.name}{e.asset.exchange?` · ${e.asset.exchange}`:''}</span>}
                     <strong>{e.decision}</strong>
                     <span>{e.reason}</span>
+                    {e.attachments?.length>0&&<span className="attachment-count"><ImagePlus size={15} aria-hidden="true"/>{e.attachments.length} {e.attachments.length===1?'attachment':'attachments'}</span>}
                   </span>
                   <Icon icon={ArrowUpRight} />
                 </button>
@@ -1290,11 +1232,11 @@ export default function App() {
             {!displayed.length && (
               <div className="empty-journal">
                 <Icon icon={BookOpen} size={36} />
-                <h2>{journalQuery ? "No matching decisions" : day ? "No decisions on this day" : t.empty}</h2>
+                <h2>{journalQuery ? "No matching decisions" : day ? "No decisions on this day" : entries.length ? "No decisions this month" : "No saved decisions yet"}</h2>
                 <p>
                   {journalQuery ? "Try another company, ticker or phrase, or clear the search." : day
                     ? "Choose another day, or clear the filter."
-                    : "Capture a decision today. Return when you have a little more perspective."}
+                    : entries.length ? "Choose another month or open the latest saved decision." : "Record or type your decision, then choose Save decision. It will appear here with its attachments."}
                 </p>
               </div>
             )}
@@ -1361,27 +1303,7 @@ export default function App() {
               );
             }}
           >
-            {view === "capture" && (
-              <>
-                <button
-                  type="button"
-                  className="icon-button attach"
-                  disabled={audioBusy || busy}
-                  aria-label={t.photo}
-                  onClick={() => fileRef.current?.click()}
-                >
-                  <Icon icon={Plus} />
-                </button>
-                <input
-                  ref={fileRef}
-                  hidden
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  multiple
-                  onChange={attach}
-                />
-              </>
-            )}
+            {view === "capture" && <AttachmentPicker onChange={attach} busy={busy} recordingBusy={audioBusy} count={draft?.attachments?.length||0} locale={locale}/>}
             <textarea
               ref={inputRef}
               aria-label="Message"
@@ -1523,7 +1445,10 @@ export default function App() {
 function Photos({ items = [], remove }) {
   return (
     items.length > 0 && (
-      <div className="photos">
+      <section className="decision-attachments" aria-label="Decision attachments">
+        <h3>{remove?'Attached to this decision':'Attachments'}</h3>
+        <p>{remove?'Included when you save this decision':'Saved with this decision'} · select an image to open it.</p>
+        <div className="photos">
         {items.map((item) => (
           <Photo
             key={item.id}
@@ -1531,7 +1456,8 @@ function Photos({ items = [], remove }) {
             onRemove={remove ? () => remove(item.id) : undefined}
           />
         ))}
-      </div>
+        </div>
+      </section>
     )
   );
 }
