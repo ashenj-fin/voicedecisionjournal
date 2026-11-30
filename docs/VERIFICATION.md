@@ -56,3 +56,8 @@ These are local browser and viewport checks, not physical phone, human speech or
 ## Independent identity — 30 November
 
 Replaced the owner logo with an original SVG voice/chart/decision mark and matching favicon. Removed the former company name from application source and HTML title; no personal signature was added. Shortened English/Hindi browser-local notices and retained full storage/audio details in the privacy dialog. Build and 11 unit/storage checks passed. Browser checks at 320, 360, 390, 768 and 1280px verified logo loading, no page overflow, typed capture/save/calendar and unchanged privacy disclosure. Inspected mobile homepage and desktop wordmark screenshots. No microphone/state/backend change; this pass does not establish new speech or physical-device coverage.
+
+
+## Hero and section grouping — 30 November
+
+Built-in generated illustration is bundled locally with explicit dimensions and alpha transparency. Inspected mobile hero and full desktop page after building. Production build and 11 unit/storage checks passed. Browser checks at 320, 390, 768 and 1280px confirmed image loading, hero → next decision → future-self section order, a single future-self heading, visible divider, no horizontal overflow, typed capture/save and relocated recording CTA navigation. This check does not establish new microphone accuracy or physical-phone coverage. Footer remains last; fictional illustration and actual saved decisions remain distinct.

@@ -51,7 +51,8 @@ import { COPY } from "./i18n.js";
 import {AssetPicker, ChartContext} from "./features/asset-context/AssetContext.jsx";
 import {matchesEntry} from "./features/asset-context/assets.js";
 import decisionMark from "./features/journal-home/decision-mark.svg";
-import {HowItWorks,DecisionPreview,ReturnStory} from "./features/journal-home/HomeSections.jsx";
+import heroIllustration from "./features/journal-home/decision-hero.png";
+import {HowItWorks,NextDecision,FutureSelf} from "./features/journal-home/HomeSections.jsx";
 import DecisionWeek from "./features/decision-calendar/DecisionWeek.jsx";
 const Icon = ({ icon: Component, ...props }) => (
   <Component size={20} strokeWidth={1.7} aria-hidden="true" {...props} />
@@ -474,6 +475,7 @@ export default function App() {
         {view === "home" && (
           <>
             <section className="hero">
+              <img className="hero-illustration" src={heroIllustration} alt="Microphone and open journal beside a chart with a highlighted decision point" width="1536" height="1024" fetchPriority="high"/>
               <div className="eyebrow hero-kicker">YOUR VOICE. YOUR REASON.</div>
               <div>
                 <h1>{t.title}</h1>
@@ -499,12 +501,12 @@ export default function App() {
                     <Icon icon={Check} size={16} />
                     Check every word before saving
                   </span>
-                  <span>English · हिन्दी · తెలుగు*</span>
                 </div>
               </div>
-              <DecisionPreview/>
+              <hr className="hero-divider"/>
             </section>
-            <div className="capability-strip" aria-label="Journal capabilities"><span><Mic size={17}/> Voice or text</span><span><Check size={17}/> Check before saving</span><span><CalendarDays size={17}/> A calendar of decisions</span></div>
+            <NextDecision onRecord={()=>{start();void audio.start();}}/>
+            <FutureSelf hasEntries={entries.length>0} onJournal={()=>void openJournal()}/>
             {resume && (
               <div className="resume">
                 <div>
@@ -590,7 +592,6 @@ export default function App() {
                 ))}
               </div>
             </section>
-            <ReturnStory hasEntries={entries.length>0} onJournal={()=>void openJournal()} onRecord={()=>{start();void audio.start();}}/>
           </>
         )}
         {view === "capture" && draft && (

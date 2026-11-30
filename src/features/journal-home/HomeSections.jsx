@@ -16,17 +16,21 @@ export function HowItWorks(){
 }
 export function DecisionPreview(){
  return <div className="decision-preview" aria-label="Illustrative decision, not a saved entry">
-   <div className="preview-top"><span><Mic size={16}/> A NOTE TO YOUR FUTURE SELF</span><small>Illustrative example</small></div>
+   <div className="preview-top"><span><Mic size={16}/> YOUR WORDS, BEFORE THE OUTCOME</span><small>Illustrative example</small></div>
    <blockquote>“I’ll wait for the results. I want to see whether sales recover.”</blockquote>
    <div className="preview-bottom"><span><Check size={16}/> Your reason, before the outcome</span><span><CalendarDays size={16}/> Return when it matters</span></div>
  </div>;
 }
-export function ReturnStory({onRecord,onJournal,hasEntries}){
- return <>
-  <section className="home-section future-section" aria-labelledby="future-title">
-   <div><span className="eyebrow">A note to your future self</span><h2 id="future-title">Before your next decision,<br/><span>remember your last reason.</span></h2><p>When a price moves, a result arrives or another trade feels tempting, your earlier words give you a place to start.</p></div>
-   <div className="future-note"><BookOpen size={28}/><h3>“What did I believe then?<br/>What has changed now?”</h3><p>Keep both answers. A follow-up stays linked to the original decision, so your reasoning does not disappear behind the outcome.</p>{hasEntries&&<button className="text-button" onClick={onJournal}>Revisit my decisions <ArrowUpRight size={18}/></button>}</div>
-  </section>
-  <section className="home-section final-record" aria-labelledby="final-title"><span className="eyebrow">Your next decision</span><h2 id="final-title">Keep the reason while it’s fresh.</h2><p>A few words are enough. Speak, check and save.</p><button className="primary" onClick={onRecord}><Mic size={18}/> Record my next decision <ArrowUpRight size={18}/></button><small>Your words today. Your perspective tomorrow.</small></section>
- </>;
+export function NextDecision({onRecord}){
+ return <section className="home-section final-record" aria-labelledby="final-title"><span className="eyebrow">Your next decision</span><h2 id="final-title">Keep the reason while it’s fresh.</h2><p>A few words are enough. Speak, check and save.</p><button className="primary" onClick={onRecord}><Mic size={18}/> Record my next decision <ArrowUpRight size={18}/></button><small>Your words today. Your perspective tomorrow.</small></section>;
+}
+export function FutureSelf({onJournal,hasEntries}){
+ return <section className="home-section future-section" aria-labelledby="future-title">
+   <div className="section-heading centered"><span className="language-note">English · हिन्दी · తెలుగు*</span><span className="eyebrow">A note to your future self</span><h2 id="future-title">Before your next decision,<br/><span>remember your last reason.</span></h2><p>When a price moves or results arrive, return to what you believed before you knew the outcome.</p></div>
+   <DecisionPreview/>
+   <p className="future-reflection">What did I believe then? What has changed now? Keep your later reflection beside your original reason.</p>
+   {hasEntries&&<button className="text-button" onClick={onJournal}>Revisit my decisions <ArrowUpRight size={18}/></button>}
+   <div className="capability-strip" aria-label="Journal capabilities"><span><Mic size={17}/> Voice or text</span><span><Check size={17}/> Check before saving</span><span><CalendarDays size={17}/> A calendar of decisions</span></div>
+   <small className="language-footnote">* Telugu and mixed-language recognition are experimental. Check your transcript before saving.</small>
+ </section>;
 }
