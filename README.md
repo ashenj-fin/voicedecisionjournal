@@ -2,7 +2,7 @@
 
 **Voice Decision Journal — remember why you decided.** A voice-first decision journal for India. Speak your decision while the reason is fresh, confirm it, and return to your original words alongside what happened later.
 
-![VoiceDecisionJournal home screen](output/screenshots/sections-home-1280.png)
+![VoiceDecisionJournal home screen](output/screenshots/human-home-1280.png)
 
 ## Start the judge build
 
@@ -65,7 +65,7 @@ The first download requires internet; inference uses the downloaded weights. If 
 
 ## Visual identity
 
-Voice Decision Journal uses an original vector mark: voice bars become a market line with a highlighted decision checkpoint. It contains no company or personal signature. Orange/charcoal colours, Nunito Sans and the clean section structure continue across capture, calendar and saved entries. The SVG is authored within this project and also serves as the favicon. Storage remains browser-local; the short interface notice links to complete privacy details. An original generated microphone/journal/chart illustration introduces the hero; a divider separates it from the next-decision CTA and consolidated future-self section. See THIRD_PARTY_NOTICES.md for the asset and generation prompt.
+Voice Decision Journal uses an original vector mark: a microphone inside a notebook outline, meaning “speak it, keep it”. It contains no company or personal signature. Orange/charcoal colours, Nunito Sans and the clean section structure continue across capture, calendar and saved entries. The SVG is authored within this project and also serves as the favicon. Storage remains browser-local; the short interface notice links to complete privacy details. An original generated human scene of a man recording a voice note beside his laptop and journal introduces the hero; a divider separates it from the next-decision CTA and consolidated future-self section. The header remains visible as you scroll. See THIRD_PARTY_NOTICES.md for the asset and generation prompts.
 
 ## Release
 

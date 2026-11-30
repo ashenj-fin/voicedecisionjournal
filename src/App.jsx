@@ -51,7 +51,7 @@ import { COPY } from "./i18n.js";
 import {AssetPicker, ChartContext} from "./features/asset-context/AssetContext.jsx";
 import {matchesEntry} from "./features/asset-context/assets.js";
 import decisionMark from "./features/journal-home/decision-mark.svg";
-import heroIllustration from "./features/journal-home/decision-hero.png";
+import heroIllustration from "./features/journal-home/decision-hero-human.png";
 import {HowItWorks,NextDecision,FutureSelf} from "./features/journal-home/HomeSections.jsx";
 import DecisionWeek from "./features/decision-calendar/DecisionWeek.jsx";
 const Icon = ({ icon: Component, ...props }) => (
@@ -475,7 +475,7 @@ export default function App() {
         {view === "home" && (
           <>
             <section className="hero">
-              <img className="hero-illustration" src={heroIllustration} alt="Microphone and open journal beside a chart with a highlighted decision point" width="1536" height="1024" fetchPriority="high"/>
+              <img className="hero-illustration" src={heroIllustration} alt="A man recording a voice note beside his laptop and open journal" width="1672" height="941" fetchPriority="high"/>
               <div className="eyebrow hero-kicker">YOUR VOICE. YOUR REASON.</div>
               <div>
                 <h1>{t.title}</h1>

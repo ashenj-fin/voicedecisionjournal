@@ -61,3 +61,8 @@ Replaced the owner logo with an original SVG voice/chart/decision mark and match
 ## Hero and section grouping — 30 November
 
 Built-in generated illustration is bundled locally with explicit dimensions and alpha transparency. Inspected mobile hero and full desktop page after building. Production build and 11 unit/storage checks passed. Browser checks at 320, 390, 768 and 1280px confirmed image loading, hero → next decision → future-self section order, a single future-self heading, visible divider, no horizontal overflow, typed capture/save and relocated recording CTA navigation. This check does not establish new microphone accuracy or physical-phone coverage. Footer remains last; fictional illustration and actual saved decisions remain distinct.
+
+
+## Human hero and persistent header — 30 November
+
+New microphone-in-notebook SVG replaces the ambiguous waveform/chart mark in the header and favicon. Bundled generated male-subject hero replaces the object illustration; original generated files and prompt history are documented. Production build and 11 unit/storage tests passed. Browser checks at 320, 390, 768 and 1280px verified image loading, no horizontal overflow, sticky header top=0 after scroll, visible section anchors on desktop, privacy modal above header and typed capture/save. Inspected logo at rendered size, mobile scrolled-header screenshot and human hero. Existing speech and physical-device limitations remain unchanged.
