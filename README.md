@@ -1,8 +1,8 @@
 # VoiceDecisionJournal
 
-**FinTorro Voice Decision Journal — remember why you decided.** A voice-first decision journal for India. Speak your decision while the reason is fresh, confirm it, and return to your original words alongside what happened later.
+**Voice Decision Journal — remember why you decided.** A voice-first decision journal for India. Speak your decision while the reason is fresh, confirm it, and return to your original words alongside what happened later.
 
-![VoiceDecisionJournal home screen](output/screenshots/brand-home-1280.png)
+![VoiceDecisionJournal home screen](output/screenshots/identity-home-1280.png)
 
 ## Start the judge build
 
@@ -63,9 +63,9 @@ MODEL_DIR="$PWD/models/small" .venv/bin/uvicorn server.app:app --host 127.0.0.1 
 
 The first download requires internet; inference uses the downloaded weights. If the Hugging Face accelerated transfer stalls, retry the download with `HF_HUB_DISABLE_XET=1`.
 
-## FinTorro visual identity
+## Visual identity
 
-The 30 November refinement uses FinTorro’s orange/charcoal colours, Nunito Sans typography and owner-authorized logo. The homepage follows a clean hero, three-step explanation, examples, return story and final recording action. Capture, calendar and saved entries share the same theme. The logo is a brand asset; application code remains independently authored. No FinTorro production deployment is implied.
+Voice Decision Journal uses an original vector mark: voice bars become a market line with a highlighted decision checkpoint. It contains no company or personal signature. Orange/charcoal colours, Nunito Sans and the clean section structure continue across capture, calendar and saved entries. The SVG is authored within this project and also serves as the favicon. Storage remains browser-local; the short interface notice links to complete privacy details.
 
 ## Release
 

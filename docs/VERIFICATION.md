@@ -51,3 +51,8 @@ Applied the founder-approved FinTorro visual identity to the independent journal
 Local production build and 11 unit/storage checks passed. Final Chrome browser suite: 27 passed. An initial run had one synthetic recording failure (no captured audio); the full rerun passed without a functional code change. Cause was not established. Visual screenshots inspected at 390px and 1280px; layout checks passed at 320, 360, 390, 768 and 1280px through capture/save/calendar. Bundled logo loaded and headings computed as Nunito Sans. No horizontal page overflow; primary record action remains visible at the tested 844px viewport height. External Tesla reference chart loaded with its dark theme.
 
 These are local browser and viewport checks, not physical phone, human speech or interruption validation. Existing v0.2.0 Linux evidence remains historical; this branding increment does not rebrand the pitch PDF or deploy FinTorro production.
+
+
+## Independent identity — 30 November
+
+Replaced the owner logo with an original SVG voice/chart/decision mark and matching favicon. Removed the former company name from application source and HTML title; no personal signature was added. Shortened English/Hindi browser-local notices and retained full storage/audio details in the privacy dialog. Build and 11 unit/storage checks passed. Browser checks at 320, 360, 390, 768 and 1280px verified logo loading, no page overflow, typed capture/save/calendar and unchanged privacy disclosure. Inspected mobile homepage and desktop wordmark screenshots. No microphone/state/backend change; this pass does not establish new speech or physical-device coverage.

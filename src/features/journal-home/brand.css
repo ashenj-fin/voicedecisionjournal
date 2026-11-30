@@ -1,8 +1,8 @@
-/* Match FinTorro's bold hero and distinct, restrained homepage sections. */
+/* Independent journal identity: voice, market context and a decision checkpoint. */
 .header { max-width:none; padding:0 max(24px,calc((100vw - 1184px)/2)); height:88px; background:#fff; color:#232830; --muted:#515B69; --line:#D6DAE0; color-scheme:light; }
-.brand-logo { width:104px; height:72px; object-fit:contain; }
+.brand-logo { width:48px; height:48px; flex-shrink:0; }
 .brand { gap:16px; }
-.brand-product { border-left:1px solid #D6DAE0; padding-left:16px; font-size:15px; letter-spacing:0; }
+.brand-product { padding-left:0; font-size:15px; letter-spacing:0; }
 .brand-product small { font-size:8px; letter-spacing:1.3px; }
 .home-nav-link { font-size:14px; text-decoration:none; font-weight:700; padding:12px 0; }
 .home-nav-link:hover { color:#A43D00; }
@@ -95,8 +95,8 @@
 }
 @media(max-width:480px) {
  .brand { gap:8px; }
- .brand-logo { width:76px; height:60px; }
- .brand-product { padding-left:8px; font-size:12px; max-width:124px; line-height:1.35; }
+ .brand-logo { width:38px; height:38px; }
+ .brand-product { padding-left:0; font-size:12px; max-width:124px; line-height:1.35; }
  .brand-product small { font-size:7px; letter-spacing:0.5px; }
  .header { padding:0 16px; }
  .header nav { gap:8px; }

@@ -16,7 +16,6 @@ import {
   X,
   ImagePlus,
   Loader2,
-  ShieldCheck,
   RotateCcw,
   Trash2,
   Clock3,
@@ -51,7 +50,7 @@ import { useRecorder } from "./useRecorder.js";
 import { COPY } from "./i18n.js";
 import {AssetPicker, ChartContext} from "./features/asset-context/AssetContext.jsx";
 import {matchesEntry} from "./features/asset-context/assets.js";
-import fintorroLogo from "./features/journal-home/fintorro-logo.png";
+import decisionMark from "./features/journal-home/decision-mark.svg";
 import {HowItWorks,DecisionPreview,ReturnStory} from "./features/journal-home/HomeSections.jsx";
 import DecisionWeek from "./features/decision-calendar/DecisionWeek.jsx";
 const Icon = ({ icon: Component, ...props }) => (
@@ -442,7 +441,7 @@ export default function App() {
           onClick={navigateHome}
           disabled={audioBusy || busy}
         >
-          <img className="brand-logo" src={fintorroLogo} alt="FinTorro"/>
+          <img className="brand-logo" src={decisionMark} alt="" aria-hidden="true"/>
           <span className="brand-product">Voice Decision Journal<small>REMEMBER WHY YOU DECIDED</small></span>
         </button>
         <nav aria-label="Main navigation">
@@ -475,7 +474,7 @@ export default function App() {
         {view === "home" && (
           <>
             <section className="hero">
-              <div className="eyebrow hero-kicker">FINTORRO · VOICE DECISION JOURNAL</div>
+              <div className="eyebrow hero-kicker">YOUR VOICE. YOUR REASON.</div>
               <div>
                 <h1>{t.title}</h1>
                 <p className="lead">{t.subtitle}</p>
@@ -497,8 +496,8 @@ export default function App() {
                 </button>
                 <div className="hero-notes">
                   <span>
-                    <Icon icon={ShieldCheck} size={16} />
-                    No account needed
+                    <Icon icon={Check} size={16} />
+                    Check every word before saving
                   </span>
                   <span>English · हिन्दी · తెలుగు*</span>
                 </div>
@@ -1442,7 +1441,7 @@ export default function App() {
       )}
       <footer className="site-footer">
         <span>
-          <strong>FinTorro</strong> · Voice Decision Journal<br/>{t.local}
+          <strong>Voice Decision Journal</strong><br/>{t.local}
         </span>
         <button className="text-button" onClick={() => setPrivacy(true)}>
           {t.privacy}
