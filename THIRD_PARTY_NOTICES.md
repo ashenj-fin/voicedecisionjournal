@@ -17,3 +17,5 @@ Original application code is MIT licensed. Dependency and model licences remain 
 Dependency versions and transitive dependencies are recorded in package-lock.json and server/requirements.txt. Model weights are downloaded into the Docker image, not committed to Git.
 
 Optional external service: TradingView Advanced Chart iframe, with visible attribution and link. It is not bundled or covered by this repository’s MIT licence. Provider terms and market-data availability apply: https://www.tradingview.com/widget-docs/ . The keyless journal does not depend on the chart being available.
+
+FinTorro name and logo are existing owner-provided brand assets, reused with the founder’s authorization on 30 November 2026. They are not granted under the application’s MIT licence. No production application component was imported.

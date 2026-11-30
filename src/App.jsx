@@ -51,6 +51,8 @@ import { useRecorder } from "./useRecorder.js";
 import { COPY } from "./i18n.js";
 import {AssetPicker, ChartContext} from "./features/asset-context/AssetContext.jsx";
 import {matchesEntry} from "./features/asset-context/assets.js";
+import fintorroLogo from "./features/journal-home/fintorro-logo.png";
+import {HowItWorks,DecisionPreview,ReturnStory} from "./features/journal-home/HomeSections.jsx";
 import DecisionWeek from "./features/decision-calendar/DecisionWeek.jsx";
 const Icon = ({ icon: Component, ...props }) => (
   <Component size={20} strokeWidth={1.7} aria-hidden="true" {...props} />
@@ -440,18 +442,11 @@ export default function App() {
           onClick={navigateHome}
           disabled={audioBusy || busy}
         >
-          <span className="brand-mark">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>
-            Voice<span className="brand-light">DecisionJournal</span>
-            <small>REMEMBER WHY YOU DECIDED</small>
-          </span>
+          <img className="brand-logo" src={fintorroLogo} alt="FinTorro"/>
+          <span className="brand-product">Voice Decision Journal<small>REMEMBER WHY YOU DECIDED</small></span>
         </button>
-        <nav>
+        <nav aria-label="Main navigation">
+          {view === "home" && <a className="home-nav-link" href="#how-it-works">How it works</a>}
           <button
             aria-label={t.journal}
             className={view === "journal" ? "nav active" : "nav"}
@@ -479,10 +474,8 @@ export default function App() {
       <main className={view === "home" ? "main home" : "main"}>
         {view === "home" && (
           <>
-            <div className="eyebrow">
-              <span className="live-dot" /> A LITTLE SPACE BEFORE THE OUTCOME
-            </div>
             <section className="hero">
+              <div className="eyebrow hero-kicker">FINTORRO · VOICE DECISION JOURNAL</div>
               <div>
                 <h1>{t.title}</h1>
                 <p className="lead">{t.subtitle}</p>
@@ -510,24 +503,9 @@ export default function App() {
                   <span>English · हिन्दी · తెలుగు*</span>
                 </div>
               </div>
-              <div className="editorial">
-                <span className="editorial-label">
-                  A NOTE TO YOUR FUTURE SELF
-                </span>
-                <div className="quote-mark">“</div>
-                <p>
-                  The price is tempting.
-                  <br />
-                  But I want to see
-                  <br />
-                  <em>why it makes sense.</em>
-                </p>
-                <div className="editorial-foot">
-                  <span className="mini-wave">▂ ▅ ▇ ▃ ▆ ▂</span>
-                  <span>YOUR WORDS. BEFORE YOU KNOW.</span>
-                </div>
-              </div>
+              <DecisionPreview/>
             </section>
+            <div className="capability-strip" aria-label="Journal capabilities"><span><Mic size={17}/> Voice or text</span><span><Check size={17}/> Check before saving</span><span><CalendarDays size={17}/> A calendar of decisions</span></div>
             {resume && (
               <div className="resume">
                 <div>
@@ -570,7 +548,8 @@ export default function App() {
                 <div className="actions"><button className="text-button" onClick={()=>openEntry(e)}>Revisit reason</button><button className="secondary" onClick={()=>start(null,e)}>Record next decision</button></div>
               </article>)}</div>
             </section>}
-            <section className="examples">
+            <HowItWorks/>
+            <section className="examples home-section" id="examples">
               <div className="section-heading">
                 <div>
                   <span className="eyebrow">TWO MOMENTS. ONE JOURNAL.</span>
@@ -612,17 +591,7 @@ export default function App() {
                 ))}
               </div>
             </section>
-            <div className="principles">
-              <span>
-                <b>01</b> Speak the decision
-              </span>
-              <span>
-                <b>02</b> Keep your reason
-              </span>
-              <span>
-                <b>03</b> Return with perspective
-              </span>
-            </div>
+            <ReturnStory hasEntries={entries.length>0} onJournal={()=>void openJournal()} onRecord={()=>{start();void audio.start();}}/>
           </>
         )}
         {view === "capture" && draft && (
@@ -1473,7 +1442,7 @@ export default function App() {
       )}
       <footer className="site-footer">
         <span>
-          VoiceDecisionJournal <span className="footer-dot">·</span> {t.local}
+          <strong>FinTorro</strong> · Voice Decision Journal<br/>{t.local}
         </span>
         <button className="text-button" onClick={() => setPrivacy(true)}>
           {t.privacy}

@@ -32,7 +32,7 @@ export function chartSymbol(asset) { return ASSETS.find(a => a.id === asset?.id)
 export function chartUrl(asset) {
   const symbol=chartSymbol(asset);
   if (!symbol) return null;
-  return 'https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#'+encodeURIComponent(JSON.stringify({symbol,interval:'D',timezone:'Asia/Kolkata',theme:'light',style:'1',locale:'en',autosize:true,allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:false,save_image:false,enable_publishing:false,support_host:'https://www.tradingview.com'}));
+  return 'https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#'+encodeURIComponent(JSON.stringify({symbol,interval:'D',timezone:'Asia/Kolkata',theme:'dark',style:'1',locale:'en',autosize:true,allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:false,save_image:false,enable_publishing:false,support_host:'https://www.tradingview.com'}));
 }
 export function matchesEntry(entry, query) {
   const q=query.trim().toLocaleLowerCase();
